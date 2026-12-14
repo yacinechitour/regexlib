@@ -18,4 +18,11 @@ regexes: st.SearchStrategy[Regex] = st.recursive(
     max_leaves=8,
 )
 
+# The trees made of leaves and Alt nodes only
+alt_trees: st.SearchStrategy[Regex] = st.recursive(
+    leaves,
+    lambda sub: st.builds(Alt, sub, sub),
+    max_leaves=8,
+)
+
 words = st.text(alphabet="ab|*.", max_size=6)
