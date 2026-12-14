@@ -66,8 +66,15 @@ def build(r: Regex) -> NFA:
             )
         case Concat():
             _unfinished(r)
-        case Alt():
-            _unfinished(r)
+        case Alt(left, right):
+            a = build(left)
+            b = shift(build(right), len(a.states))  # states renamed apart
+            return NFA(
+                a.states | b.states,
+                a.initial | b.initial,
+                a.accepting | b.accepting,
+                a.transitions | b.transitions,
+            )
         case Star():
             _unfinished(r)
         case _:
